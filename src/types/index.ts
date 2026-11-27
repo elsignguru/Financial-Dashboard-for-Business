@@ -2,7 +2,7 @@
 
 // ─── Primitive enums ───────────────────────────────────────────────────────────
 
-export type ChartType = 'line' | 'bar' | 'pie'
+export type ChartType = 'line' | 'bar' | 'pie' | 'stat'
 export type MetricRowType = 'leaf' | 'subtotal' | 'summary'
 export type Operator = '+' | '-' | '*' | '/'
 

@@ -186,7 +186,7 @@ export default function AddPlotModal({ open, onClose, editingPlotId }: Props) {
           <div>
             <label className="block text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Tipo de gráfico</label>
             <div className="flex gap-2">
-              {(['line', 'bar', 'pie'] as ChartType[]).map(t => (
+              {(['line', 'bar', 'pie', 'stat'] as ChartType[]).map(t => (
                 <button
                   key={t}
                   onClick={() => setChartType(t)}
@@ -196,7 +196,7 @@ export default function AddPlotModal({ open, onClose, editingPlotId }: Props) {
                       : 'border-gray-300 text-gray-600 hover:border-gray-400'
                   }`}
                 >
-                  {t === 'line' ? 'Línea' : t === 'bar' ? 'Barras' : 'Torta'}
+                  {t === 'line' ? 'Línea' : t === 'bar' ? 'Barras' : t === 'pie' ? 'Torta' : 'Total'}
                 </button>
               ))}
             </div>
@@ -224,7 +224,7 @@ export default function AddPlotModal({ open, onClose, editingPlotId }: Props) {
         </div>
 
         {/* Y-axis range — Auto (default) or a manual min/max */}
-        {chartType !== 'pie' && (
+        {chartType !== 'pie' && chartType !== 'stat' && (
           <div>
             <label className="block text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Rango del eje Y</label>
             <div className="flex gap-2 items-center">

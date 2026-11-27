@@ -1,5 +1,5 @@
 // Resolves a PlotConfig's series into time-series data and renders the appropriate Recharts chart.
-// Supports three chart types: line, bar, and pie.
+// Supports four chart types: line, bar, pie, and stat (square tiles showing each series' total).
 import {
   LineChart, Line, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, ReferenceLine, ResponsiveContainer
@@ -97,6 +97,35 @@ export default function ChartContainer({ plot }: { plot: PlotConfig }) {
     return (
       <div className="flex items-center justify-center h-full text-gray-400 text-sm">
         Sin series — edita el gráfico para agregar datos
+      </div>
+    )
+  }
+
+  // Stat tiles: one square per series, each showing that series' total summed
+  // over the whole selected period — same "missing month = 0" totaling rule
+  // the pie chart already used below, just rendered as plain numbers instead
+  // of a chart, for an at-a-glance KPI view rather than a trend.
+  if (plot.chartType === 'stat') {
+    const totals = seriesData.map((s, i) => ({
+      label: s.label,
+      color: getColor(i),
+      total: s.points.reduce((acc, p) => acc + (p.value ?? 0), 0),
+    }))
+    return (
+      <div
+        className="h-full grid gap-3 content-center"
+        style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}
+      >
+        {totals.map((t, i) => (
+          <div
+            key={i}
+            className="border border-gray-200 rounded-lg px-4 py-5 flex flex-col items-center justify-center text-center"
+            style={{ borderTopColor: t.color, borderTopWidth: 3 }}
+          >
+            <p className="text-2xl font-bold text-gray-800">{formatValue(t.total)}</p>
+            <p className="text-xs text-gray-400 mt-1 truncate max-w-full">{t.label}</p>
+          </div>
+        ))}
       </div>
     )
   }
